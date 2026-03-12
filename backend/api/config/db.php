@@ -4,7 +4,8 @@
 // e-Governance Grievance Redressal & Tracking System
 // ============================================================
 
-define('DB_HOST', 'localhost');
+define('DB_HOST', '127.0.0.1'); // Fixed host for explicit port routing
+define('DB_PORT', '3307');
 define('DB_NAME', 'egov_grievance');
 define('DB_USER', 'root');
 define('DB_PASS', '');
@@ -37,8 +38,8 @@ function get_db(): PDO {
     static $pdo = null;
     if ($pdo === null) {
         $dsn = sprintf(
-            'mysql:host=%s;dbname=%s;charset=%s',
-            DB_HOST, DB_NAME, DB_CHARSET
+            'mysql:host=%s;port=%s;dbname=%s;charset=%s',
+            DB_HOST, DB_PORT, DB_NAME, DB_CHARSET
         );
         try {
             $pdo = new PDO($dsn, DB_USER, DB_PASS, [
@@ -85,6 +86,15 @@ function require_auth(?string $required_role = null): array {
     $pdo = get_db();
 
     $header = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
+    
+    // Fallback if Apache strips the HTTP_AUTHORIZATION header natively
+    if (empty($header) && function_exists('apache_request_headers')) {
+        $requestHeaders = apache_request_headers();
+        $requestHeaders = array_combine(array_map('ucwords', array_keys($requestHeaders)), array_values($requestHeaders));
+        if (isset($requestHeaders['Authorization'])) {
+            $header = trim($requestHeaders['Authorization']);
+        }
+    }
     if (!$header || !preg_match('/^Bearer\s+(.+)$/i', $header, $m)) {
         json_response('error', null, 'Authentication required.', 401);
     }

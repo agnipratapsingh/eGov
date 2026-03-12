@@ -9,7 +9,7 @@
 -- 
 -- For simplicity all sample passwords use bcrypt of 'password123'
 -- Real hash generated from: password_hash('password123', PASSWORD_DEFAULT)
--- Using a pre-generated hash: $2y$10$TKh8H1.PfQx37YgCzwiKb.KjNyWgaHb9cbcoQgdIV7a9pq7A5c8Km
+-- Using a pre-generated hash: $2y$10$8imsViftvfW7GuP1q2FeheWpxSSKxTatiHYxUDFWy6HrOxKk4FxBP
 -- ============================================================
 
 USE egov_grievance;
@@ -23,34 +23,34 @@ INSERT INTO departments (id, name, description) VALUES
 (5, 'Electricity Board', 'Manages power supply, grid maintenance, and new connections.');
 
 -- Users
--- Admin: admin@egov.gov | password: admin123
+-- Admin: admin@egov.gov | password: password123
 INSERT INTO users (id, name, email, password_hash, role, department_id) VALUES
 (1, 'System Administrator', 'admin@egov.gov',
- '$2y$10$TKh8H1.PfQx37YgCzwiKb.KjNyWgaHb9cbcoQgdIV7a9pq7A5c8Km',
+ '$2y$10$8imsViftvfW7GuP1q2FeheWpxSSKxTatiHYxUDFWy6HrOxKk4FxBP',
  'admin', NULL);
 
--- Officers: officer1@egov.gov | officer2@egov.gov | password: officer123
+-- Officers: officer1@egov.gov | officer2@egov.gov | password: password123
 INSERT INTO users (id, name, email, password_hash, role, department_id) VALUES
 (2, 'Rajesh Kumar', 'officer.pwd@egov.gov',
- '$2y$10$TKh8H1.PfQx37YgCzwiKb.KjNyWgaHb9cbcoQgdIV7a9pq7A5c8Km',
+ '$2y$10$8imsViftvfW7GuP1q2FeheWpxSSKxTatiHYxUDFWy6HrOxKk4FxBP',
  'officer', 1),
 (3, 'Anita Sharma', 'officer.water@egov.gov',
- '$2y$10$TKh8H1.PfQx37YgCzwiKb.KjNyWgaHb9cbcoQgdIV7a9pq7A5c8Km',
+ '$2y$10$8imsViftvfW7GuP1q2FeheWpxSSKxTatiHYxUDFWy6HrOxKk4FxBP',
  'officer', 2),
 (4, 'Suresh Menon', 'officer.revenue@egov.gov',
- '$2y$10$TKh8H1.PfQx37YgCzwiKb.KjNyWgaHb9cbcoQgdIV7a9pq7A5c8Km',
+ '$2y$10$8imsViftvfW7GuP1q2FeheWpxSSKxTatiHYxUDFWy6HrOxKk4FxBP',
  'officer', 3);
 
--- Citizens: citizen1@example.com etc | password: citizen123
+-- Citizens: citizen1@example.com etc | password: password123
 INSERT INTO users (id, name, email, password_hash, role, department_id) VALUES
 (5, 'Priya Nair', 'priya.nair@example.com',
- '$2y$10$TKh8H1.PfQx37YgCzwiKb.KjNyWgaHb9cbcoQgdIV7a9pq7A5c8Km',
+ '$2y$10$8imsViftvfW7GuP1q2FeheWpxSSKxTatiHYxUDFWy6HrOxKk4FxBP',
  'citizen', NULL),
 (6, 'Mohammed Farhan', 'farhan.m@example.com',
- '$2y$10$TKh8H1.PfQx37YgCzwiKb.KjNyWgaHb9cbcoQgdIV7a9pq7A5c8Km',
+ '$2y$10$8imsViftvfW7GuP1q2FeheWpxSSKxTatiHYxUDFWy6HrOxKk4FxBP',
  'citizen', NULL),
 (7, 'Kavya Reddy', 'kavya.reddy@example.com',
- '$2y$10$TKh8H1.PfQx37YgCzwiKb.KjNyWgaHb9cbcoQgdIV7a9pq7A5c8Km',
+ '$2y$10$8imsViftvfW7GuP1q2FeheWpxSSKxTatiHYxUDFWy6HrOxKk4FxBP',
  'citizen', NULL);
 
 -- Complaints (6+ in various statuses)
