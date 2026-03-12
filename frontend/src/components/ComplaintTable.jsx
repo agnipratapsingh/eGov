@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom'
-import StatusBadge from '../../components/StatusBadge'
-import PriorityBadge from '../../components/PriorityBadge'
+import StatusBadge from './StatusBadge'
+import PriorityBadge from './PriorityBadge'
 
 export default function ComplaintTable({ complaints, basePath }) {
   const navigate = useNavigate()
